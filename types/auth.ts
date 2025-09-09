@@ -1,16 +1,9 @@
+// src/types/auth.ts
 export interface User {
   id: string;
-  email: string;
   name: string;
-  createdAt: Date;
-  lastLoginAt: Date;
-}
-
-export interface AuthState {
-  user: User | null;
-  isAuthenticated: boolean;
-  isLoading: boolean;
-  error: string | null;
+  email: string;
+  createdAt: string; // ISO string
 }
 
 export interface LoginCredentials {
@@ -18,13 +11,17 @@ export interface LoginCredentials {
   password: string;
 }
 
-export interface RegisterCredentials {
+export interface SignUpData {
   name: string;
   email: string;
   password: string;
-  confirmPassword: string;
+  // confirmPassword should be handled only in the UI (not sent to backend),
+  // so we don't include it here.
 }
 
-export interface PasswordResetRequest {
-  email: string;
+export interface AuthState {
+  user: User | null;
+  isAuthenticated: boolean;
+  loading: boolean;
+  error: string | null;
 }

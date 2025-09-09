@@ -38,7 +38,7 @@ export interface FilterOptions {
 // Re-export all module types
 export * from './auth';
 export * from './budget';
-export * from './goals';
-export * from './insights';
+export * from './goal';
+export * from './analytics';
 export * from './reminders';
 

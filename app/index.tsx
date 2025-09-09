@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
-import {
-    FlatList,
-    SafeAreaView,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from 'react-native';
+// app/index.tsx - Updated for Expo Router
+import React from 'react';
+import { Provider } from 'react-redux';
+import { store } from '../store';
+import AuthChecker from '../components/AuthChecker';
 
-import { Expense } from '../types';
-
+export default function Page() {
+  return (
+    <Provider store={store}>
+      <AuthChecker />
+    </Provider>
+  );
+}
